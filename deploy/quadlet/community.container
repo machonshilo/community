@@ -1,0 +1,29 @@
+[Unit]
+Description=community.machonshilo.org (Flarum)
+Requires=community-db.service
+After=community-db.service
+
+[Container]
+ContainerName=community
+# Built from this repo by deploy/setup.sh.
+Image=localhost/community:latest
+Network=community.network
+# Local only. The Cloudflare tunnel is the only way in from outside.
+PublishPort=127.0.0.1:9100:8080
+# config.php (DB password) and, before the first start only, install.yml
+Volume=%h/.config/community/flarum:/app/conf
+Volume=%h/.local/share/community/storage:/app/storage
+# Compiled JS/CSS plus uploaded avatars, logo, favicon
+Volume=%h/.local/share/community/assets:/app/public/assets
+Environment=TZ=Asia/Jerusalem
+PodmanArgs=--memory=512m --cpus=1
+HealthCmd=wget -qO /dev/null http://127.0.0.1:8080/api
+HealthInterval=30s
+HealthStartPeriod=60s
+
+[Service]
+Restart=always
+TimeoutStartSec=300
+
+[Install]
+WantedBy=default.target

@@ -1,40 +1,51 @@
-<p align="center">
-<a href="https://flarum.org/"><img src="https://flarum.org/images/flarum.svg"></a>
-</p>
+# machonshilo-community
 
-<p align="center">
-<a href="https://packagist.org/packages/flarum/core"><img src="https://poser.pugx.org/flarum/core/d/total.svg" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/flarum/core"><img src="https://poser.pugx.org/flarum/core/v/stable.svg" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/flarum/core"><img src="https://poser.pugx.org/flarum/core/license.svg" alt="License"></a>
-</p>
+Machon Shilo's community: forums, comments on site posts, and events. [Flarum](https://flarum.org) 2 + MariaDB 11.8 on
+workhorse (WSL distro `dev`), as rootless Podman containers run by systemd --user (quadlets), like `machonshilo-listmonk`.
+Set up 2026-12-20. This repo is a fork of [flarum/flarum](https://github.com/flarum/flarum) (the app skeleton): our work
+is on the `machonshilo` branch (default); `2.x` tracks upstream.
 
-## About Flarum
+| What | Where |
+|---|---|
+| Forum | `https://community.machonshilo.org`. Locally `http://127.0.0.1:9100` |
+| Admin | `/admin`: behind Cloudflare Access (team `machonshilo-org`, "Staff" policy) **and** Flarum's own login |
+| Extensions | `composer.json` / `composer.lock`, baked into the image. Bundled Flarum ones + `flarum/embed`, language packs (he/fr/es/ru), `irmmr/flarum-ext-rtl`, `ernestdefoe/calendar` |
+| Units | `community.service`, `community-db.service` (from `deploy/quadlet/`), `community-backup.timer` (03:45), `community-schedule.timer` (every minute) |
+| Secrets | `~/.config/community/` (chmod 700): `db.env`, `flarum/config.php`, `admin-login.txt`. Never in the repo |
+| Data | MariaDB volume `community-dbdata`; `~/.local/share/community/{storage,assets}` (assets = compiled JS/CSS + uploads) |
+| Backups | `deploy/backup.sh` → `/mnt/d/Backups/community/` (SQL dump + assets tarball, newest 30 of each) |
+| Limits | 512 MB RAM per container, 1 CPU for Flarum. Idle use is ~60 MB (Flarum) + ~110 MB (MariaDB) |
 
-**[Flarum](https://flarum.org/) is a delightfully simple discussion platform for your website.** It's fast and easy to use, with all the features you need to run a successful community. It is designed to be:
+## Everyday
 
-* **Fast and simple.** No clutter, no bloat, no complex dependencies. Flarum is built with PHP so it’s quick and easy to deploy. The interface is powered by Mithril, a performant JavaScript framework with a tiny footprint.
+```sh
+systemctl --user status community community-db
+journalctl --user -u community -f
+podman exec community php flarum info              # versions, extensions, warnings
+podman exec community php flarum extension:enable <id>
+deploy/backup.sh
+```
 
-* **Beautiful and responsive.** This is forum software for humans. Flarum is carefully designed to be consistent and intuitive across platforms, out-of-the-box.
+## Changing things
 
-* **Powerful and extensible.** Customize, extend, and integrate Flarum to suit your community. Flarum’s architecture is amazingly flexible, with a powerful Extension API.
+- **Add or update an extension**: `podman run --rm -v "$PWD":/app -w /app docker.io/library/composer:2 composer require --no-install --ignore-platform-req='ext-*' <package>`,
+  commit `composer.json`/`composer.lock`, run `deploy/setup.sh` (rebuilds the image, restarts; migrations run on start), then
+  `podman exec community php flarum extension:enable <id>`.
+- **Upgrade Flarum**: take a backup, `composer update` the same way, `deploy/setup.sh`. Read the release notes first.
+- **Pull upstream skeleton changes**: `git fetch upstream && git merge upstream/2.x`.
+- `deploy/setup.sh` is idempotent: it generates secrets once (first run writes `install.yml`, which the container
+  consumes and deletes), builds `localhost/community:latest`, installs the units and restarts.
+- `deploy/cloudflare-routes.sh`: adds the hostname to the shared "workhorse" tunnel, its DNS record, and the Access app
+  on `/admin`. Token and ids in `~/.config/workhorse-tunnel/`; the connector unit lives in `machonshilo-listmonk`.
 
-![screenshot](https://flarum.org/assets/flarum/home-screenshot.png)
+## Still to do
 
-## Installation
-
-Read the **[Installation guide](https://docs.flarum.org/install)** to get started. For support, refer to the [documentation](https://docs.flarum.org/), and ask questions on the [community forum](https://discuss.flarum.org/) or [Discord chat](https://flarum.org/discord/).
-
-## Contributing
-
-Thank you for considering contributing to Flarum! Please read the **[Contributing guide](https://docs.flarum.org/contributing)** to learn how you can help.
-
-This repository only holds the Flarum skeleton application. Most development happens in [flarum/core](https://github.com/flarum/core).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Flarum, please follow our [security policy](https://github.com/flarum/core/security/policy) so we can address it promptly.
-
-## License
-
-Flarum is open-source software licensed under the [MIT License](https://github.com/flarum/flarum/blob/master/LICENSE).
-
+- **Mail** (Admin → Email): Flarum needs SMTP for sign-up confirmation and notifications. Use SES from
+  `@machonshilo.org`, like listmonk.
+- **Admin email**: the admin account was created as `admin@machonshilo.org`; change it in the profile settings.
+- **Comments on site posts**: `flarum/embed` is enabled. Each post gets a discussion (created by the site build through
+  the REST API with an API key), shown under the post via the embed script. Same-site with machonshilo.org, so logged-in
+  users stay logged in inside the iframe.
+- **Events**: `ernestdefoe/calendar` is enabled; configure categories and permissions in its admin page.
+- **Hebrew/RTL**: check `irmmr/flarum-ext-rtl` with the Hebrew pack before launch.
+- `flarum/realtime` (live updates) is installed but off: it needs its own websocket process.

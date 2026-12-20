@@ -1,0 +1,8 @@
+[Unit]
+Description=Back up the community (Flarum) DB and uploads
+Requires=community-db.service
+After=community-db.service
+
+[Service]
+Type=oneshot
+ExecStart=%h/Projects/machonshilo-community/deploy/backup.sh

@@ -1,0 +1,8 @@
+[Unit]
+Description=Run Flarum's scheduled tasks (digests, cleanup, extension jobs)
+Requires=community.service
+After=community.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/podman exec community php flarum schedule:run

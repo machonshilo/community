@@ -21,15 +21,21 @@
         "docs": "https://docs.flarum.org/"
     },
     "require": {
-        "flarum/core": "^2.0.0",
-        "flarum/audit": "*",
+        "ernestdefoe/calendar": "*",
+        "flarum-lang/french": "*",
+        "flarum-lang/hebrew": "*",
+        "flarum-lang/russian": "*",
+        "flarum-lang/spanish": "*",
         "flarum/approval": "*",
+        "flarum/audit": "*",
         "flarum/bbcode": "*",
-        "flarum/emoji": "*",
+        "flarum/core": "^2.0.0",
         "flarum/deck": "*",
-        "flarum/lang-english": "*",
+        "flarum/embed": "^2.0",
+        "flarum/emoji": "*",
         "flarum/flags": "*",
         "flarum/gdpr": "*",
+        "flarum/lang-english": "*",
         "flarum/likes": "*",
         "flarum/lock": "*",
         "flarum/markdown": "*",
@@ -41,11 +47,15 @@
         "flarum/sticky": "*",
         "flarum/subscriptions": "*",
         "flarum/suspend": "*",
-        "flarum/tags": "*"
+        "flarum/tags": "*",
+        "irmmr/flarum-ext-rtl": "*"
     },
     "config": {
         "preferred-install": "dist",
-        "sort-packages": true
+        "sort-packages": true,
+        "platform": {
+            "php": "8.4.0"
+        }
     },
     "minimum-stability": "stable",
     "prefer-stable": true

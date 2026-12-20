@@ -1,0 +1,3 @@
+# Private network shared by Flarum and its MariaDB.
+[Network]
+NetworkName=community

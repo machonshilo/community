@@ -1,0 +1,27 @@
+[Unit]
+Description=community (Flarum) MariaDB
+
+[Container]
+ContainerName=community-db
+Image=docker.io/library/mariadb:11.8
+Network=community.network
+Volume=community-db.volume:/var/lib/mysql
+# MARIADB_DATABASE, MARIADB_USER, MARIADB_PASSWORD, MARIADB_RANDOM_ROOT_PASSWORD (chmod 600, see deploy/setup.sh)
+EnvironmentFile=%h/.config/community/db.env
+Environment=TZ=Asia/Jerusalem MARIADB_AUTO_UPGRADE=1
+# Small forum: keep InnoDB lean.
+Exec=--innodb-buffer-pool-size=128M --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+PodmanArgs=--memory=512m
+HealthCmd=healthcheck.sh --connect --innodb_initialized
+HealthInterval=10s
+HealthStartPeriod=30s
+HealthRetries=6
+# The unit only counts as started once MariaDB answers, so Flarum waits for it.
+Notify=healthy
+
+[Service]
+Restart=always
+TimeoutStartSec=300
+
+[Install]
+WantedBy=default.target

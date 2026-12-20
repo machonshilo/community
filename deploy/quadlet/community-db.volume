@@ -1,0 +1,3 @@
+# MariaDB data. Lives in ~/.local/share/containers/storage/volumes (ext4, not /mnt/d).
+[Volume]
+VolumeName=community-dbdata

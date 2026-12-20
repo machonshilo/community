@@ -1,0 +1,21 @@
+# Flarum on FrankenPHP (Caddy + PHP in one process). Built by deploy/setup.sh as localhost/community:latest.
+# Build context is the repo root: podman build -f deploy/image/Containerfile .
+FROM docker.io/dunglas/frankenphp:1.14.2-php8.4-alpine
+
+RUN install-php-extensions pdo_mysql gd intl zip exif opcache
+COPY --from=docker.io/library/composer:2 /usr/bin/composer /usr/bin/composer
+
+WORKDIR /app
+COPY composer.json composer.lock ./
+RUN composer install --no-dev --no-interaction --no-progress --no-scripts --no-autoloader
+COPY flarum site.php extend.php ./
+COPY public ./public
+COPY storage ./storage
+RUN composer dump-autoload --no-dev --optimize \
+ # config.php lives in the mounted /app/conf (it holds the DB password); the installer writes through this link.
+ && ln -s conf/config.php config.php
+
+COPY deploy/image/Caddyfile /etc/frankenphp/Caddyfile
+COPY deploy/image/php.ini $PHP_INI_DIR/conf.d/zz-community.ini
+COPY deploy/image/entrypoint.sh /usr/local/bin/community-entrypoint
+ENTRYPOINT ["/usr/local/bin/community-entrypoint"]

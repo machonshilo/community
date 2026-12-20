@@ -1,0 +1,7 @@
+.git
+vendor
+storage/*/*
+public/assets/*
+deploy/quadlet
+deploy/systemd
+*.md
