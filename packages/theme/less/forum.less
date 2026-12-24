@@ -1,0 +1,215 @@
+@import "horizon.less";
+
+// ---------------------------------------------------------------- type
+body {
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+}
+
+.Hero-title,
+.DiscussionHero-title,
+.TagHero .Hero-title,
+.UserCard-identity,
+.Modal-header h3,
+.Modal-title,
+.DiscussionListItem-title,
+.TagTile-name,
+.Post-body h1,
+.Post-body h2,
+.Post-body h3,
+.ms-serif {
+  font-family: @ms-serif;
+  letter-spacing: 0;
+}
+
+.DiscussionListItem-title {
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.35;
+  .DiscussionListItem--unread & {
+    font-weight: 700;
+  }
+}
+
+.Post-body {
+  font-size: 16px;
+  line-height: 1.7;
+  max-width: 68ch;
+  blockquote {
+    border-inline-start: 3px solid @ms-shore;
+    background: transparent;
+    font-family: @ms-serif;
+    font-size: 17px;
+  }
+  // Hebrew and Aramaic quotations inside English posts get the serif too.
+  :lang(he) {
+    font-family: @ms-serif;
+  }
+}
+
+// ---------------------------------------------------------------- header: sky, then the horizon
+.App-header,
+.App-navigation {
+  box-shadow: 0 4px 0 @ms-sea, 0 7px 0 @ms-shore !important;
+}
+.App-header {
+  border-bottom: 0;
+}
+@media @phone {
+  // On phones the drawer slides over everything; only the top bar carries the horizon.
+  .App-header {
+    box-shadow: none !important;
+  }
+  .App-content {
+    margin-top: 7px;
+  }
+}
+@media @tablet-up {
+  .App {
+    padding-top: calc(@header-height + 7px);
+  }
+}
+
+.MsBrand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--header-color);
+  text-decoration: none !important;
+  white-space: nowrap;
+}
+.MsMark {
+  width: 34px;
+  height: 34px;
+  flex: none;
+}
+.MsBrand-words {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.MsBrand-name {
+  font-family: @ms-serif;
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1;
+}
+.MsBrand-section {
+  font-size: 13px;
+  font-weight: 500;
+  padding-inline-start: 10px;
+  border-inline-start: 1px solid fade(@ms-navy, 35%);
+  line-height: 1.1;
+  [data-theme^=dark] & {
+    border-color: fade(@ms-sky, 35%);
+  }
+}
+@media @phone {
+  .MsMark {
+    width: 26px;
+    height: 26px;
+  }
+  .MsBrand-name {
+    font-size: 18px;
+  }
+}
+
+// ---------------------------------------------------------------- welcome: quiet type on the page
+.Hero.WelcomeHero {
+  background: transparent;
+  color: var(--heading-color);
+  padding: 44px 0 12px;
+  text-align: start;
+  .container {
+    position: relative;
+  }
+  .containerNarrow {
+    max-width: none;
+    margin: 0;
+  }
+  .Hero-title {
+    font-size: clamp(30px, 4.2vw, 46px);
+    font-weight: 500;
+    line-height: 1.1;
+    margin: 0 0 12px;
+    max-width: 18em;
+  }
+  .Hero-subtitle {
+    font-size: 17px;
+    color: var(--muted-color);
+    margin: 0;
+    max-width: 36em;
+  }
+  .Hero-close {
+    top: 0;
+  }
+}
+@media @tablet-up {
+  // Line the welcome text up with the discussion list, not the sidebar.
+  .Hero.WelcomeHero .containerNarrow {
+    padding-inline-start: calc(@drawer-width - 10px + 4%);
+  }
+}
+
+// ---------------------------------------------------------------- controls
+.Button--primary {
+  font-weight: 600;
+  &:hover,
+  &:focus-visible {
+    background: @ms-navy;
+  }
+}
+.IndexPage-nav .item-newDiscussion .Button,
+.item-newEvent .Button {
+  border-radius: @border-radius;
+}
+
+.IndexPage-nav,
+.sideNav {
+  .active > a,
+  .active > .LinkButton {
+    color: var(--heading-color);
+    font-weight: 600;
+    box-shadow: inset 3px 0 0 @ms-shore;
+    [dir=rtl] & {
+      box-shadow: inset -3px 0 0 @ms-shore;
+    }
+  }
+}
+
+:focus-visible {
+  outline: 2px solid @ms-sea;
+  outline-offset: 2px;
+}
+
+.DiscussionListItem-count,
+.Badge {
+  font-family: @ms-sans;
+}
+
+// ---------------------------------------------------------------- dark: sea is too deep to read on night
+[data-theme^=dark] {
+  --link-color: #8DB3DC;
+  .Button--primary:hover,
+  .Button--primary:focus-visible {
+    background: #2A6E9C;
+  }
+  .IndexPage-nav .active > a,
+  .sideNav .active > a {
+    color: #F1F4FA;
+  }
+}
+
+.Placeholder {
+  padding-inline: 16px;
+}
+
+// ---------------------------------------------------------------- calendar (ernestdefoe/calendar)
+.CalendarPage-title {
+  font-family: @ms-serif;
+  font-weight: 600;
+}
+.CalendarGrid-weekdays > * {
+  text-transform: none;
+  letter-spacing: 0;
+}

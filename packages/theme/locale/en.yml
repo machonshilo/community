@@ -1,0 +1,14 @@
+machonshilo-theme:
+  forum:
+    brand:
+      name: Machon Shilo
+      section: Community
+    hero:
+      title: Torah for those who dare to think
+      subtitle: Ask about a class, take a question further, and see what's on next.
+
+# Core's text names Flarum and its log files; readers need neither.
+core:
+  lib:
+    error:
+      render_failed_message: "Something went wrong while showing this. Try again in a moment; if it keeps happening, tell the forum team."

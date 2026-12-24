@@ -1,0 +1,114 @@
+# Theme text. Calendar strings below are machine-translated (status: machine) until a volunteer reviews them.
+machonshilo-theme:
+  forum:
+    brand:
+      name: מכון שילה
+      section: קהילה
+    hero:
+      title: תורה לאלו המעזים לחשוב
+      subtitle: שאלו על שיעור, העמיקו בשאלה, וראו מה מתקיים בקרוב.
+
+ernestdefoe-calendar:
+  forum:
+    nav: לוח אירועים
+    page_title: לוח אירועים
+    upcoming: אירועים קרובים
+    no_events: אין אירועים קרובים.
+    no_events_day: אין אירועים ביום זה.
+    view_month: חודש
+    view_week: שבוע
+    view_day: יום
+    view_list: רשימה
+    today: היום
+    add_event: הוספת אירוע
+    edit_event: עריכת אירוע
+    delete_event: מחיקת אירוע
+    delete_confirm: למחוק את האירוע? אי אפשר לבטל את הפעולה.
+    all_day: כל היום
+    starts: מתחיל
+    ends: מסתיים
+    location: מקום
+    link: קישור
+    organizer: מארגן
+    view_event: צפייה באירוע
+    view_discussion: פתיחת הדיון
+    start_discussion: פתיחת דיון
+    export: ייצוא
+    add_to_google: הוספה ליומן Google
+    download_ics: הורדת קובץ ‎.ics
+    subscribe: הרשמה ליומן (iCal)
+    rsvp_going: מגיע/ה
+    rsvp_interested: מתעניין/ת
+    attendees_going: מי מגיע
+    attendees_interested: מתעניינים
+    rsvp_going_count: "{count} מגיעים"
+    rsvp_interested_count: "{count} מתעניינים"
+    week_number: "ש{number}"
+    week_number_title: "שבוע {number}"
+    field_title: כותרת
+    field_description: תיאור
+    field_start: התחלה
+    field_end: סיום
+    picker_empty: בחירת תאריך
+    picker_time: שעה
+    picker_previous: החודש הקודם
+    picker_next: החודש הבא
+    picker_clear: ניקוי
+    field_all_day: אירוע של יום שלם
+    field_timezone: אזור זמן
+    field_location: מקום (לא חובה)
+    field_url: קישור (לא חובה)
+    field_cover: תמונת שער (לא חובה)
+    cover_upload: העלאת תמונה
+    cover_uploading: מעלה…
+    cover_remove: הסרת תמונת השער
+    cover_or_url: …או הדביקו כתובת של תמונה
+    cover_error: התמונה לא הועלתה. נסו שוב או הדביקו כתובת.
+    cover_browse: בחירה מההעלאות שלי
+    cover_browse_close: סגירת ההעלאות שלי
+    cover_browse_empty: עדיין לא העליתם תמונות.
+    cover_browse_error: לא הצלחנו לטעון את ההעלאות שלכם.
+    cover_browse_more: טעינת עוד
+    field_category: קטגוריה
+    filter_all: כל האירועים
+    field_organizer: מארגן
+    field_organizer_placeholder: החבר/ה שיצר/ה את האירוע
+    field_organizer_help: מוצג כ"מארגן" באירוע ובדיון שלו. השאירו ריק כדי להציג את מי שיצר את האירוע.
+    description_formatted: מעוצב כמו פוסט, כך שקישורים ועיצוב הפורום עובדים כאן.
+    field_repeat: חזרה
+    repeat_none: ללא חזרה
+    repeat_daily: כל יום
+    repeat_weekly: כל שבוע
+    repeat_monthly: כל חודש
+    repeat_yearly: כל שנה
+    section_when: מתי
+    section_details: פרטים
+    cancel: ביטול
+    save: שמירת האירוע
+    saved: האירוע נשמר.
+    save_error: האירוע לא נשמר. בדקו את הטופס ונסו שוב.
+    widget_title: אירועים קרובים
+    happening_now: מתקיים עכשיו
+    coming_up: בקרוב
+    ends_at: "מסתיים {date}"
+    starts_in: מתחיל בעוד
+    cd_days: ימים
+    cd_hours: שעות
+    cd_mins: דק׳
+    cd_secs: שנ׳
+    cd_here: התחיל!
+    cd_live: מתקיים עכשיו
+    location_placeholder: רחוב, עיר
+  api:
+    title_required: חובה למלא כותרת.
+    start_required: חובה למלא תאריך ושעת התחלה תקינים.
+    end_before_start: הסיום חייב להיות אחרי ההתחלה.
+  lib:
+    widgets:
+      calendarUpcoming: אירועים קרובים
+
+# Core's text names Flarum and its log files; readers need neither.
+core:
+  lib:
+    error:
+      render_failed_message: "משהו השתבש בהצגת התוכן. נסו שוב בעוד רגע; אם זה חוזר, ספרו לצוות הפורום."

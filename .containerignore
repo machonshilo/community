@@ -5,3 +5,4 @@ public/assets/*
 deploy/quadlet
 deploy/systemd
 *.md
+!packages/**/*.md

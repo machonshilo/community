@@ -20,5 +20,8 @@
 	@immutable path /assets/*.js /assets/*.css /assets/fonts/*
 	header @immutable Cache-Control "public, max-age=31536000"
 
-	php_server
+	# Flarum reads the visitor's address from REMOTE_ADDR; behind the tunnel that is the Podman gateway.
+	php_server {
+		env REMOTE_ADDR {client_ip}
+	}
 }

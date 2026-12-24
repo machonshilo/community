@@ -9,6 +9,7 @@ if [ ! -f conf/config.php ]; then
   php flarum install --file=conf/install.yml
   rm -f conf/install.yml
 fi
+php /usr/local/lib/community-config-defaults.php
 php flarum migrate
 php flarum assets:publish
 php flarum cache:clear

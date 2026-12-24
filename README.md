@@ -8,8 +8,10 @@ is on the `machonshilo` branch (default); `2.x` tracks upstream.
 | What | Where |
 |---|---|
 | Forum | `https://community.machonshilo.org`. Locally `http://127.0.0.1:9100` |
-| Admin | `/admin`: behind Cloudflare Access (team `machonshilo-org`, "Staff" policy) **and** Flarum's own login |
-| Extensions | `composer.json` / `composer.lock`, baked into the image. Bundled Flarum ones + `flarum/embed`, language packs (he/fr/es/ru), `irmmr/flarum-ext-rtl`, `ernestdefoe/calendar` |
+| Admin | `/admin`: behind Cloudflare Access (team `machonshilo-org`, "Staff" policy) **and** Flarum's own login. A guest is sent to the forum's log-in form and back |
+| Mail | SES (Mail Manager SMTP relay, same credentials as listmonk), from `community@machonshilo.org`. Set in the DB (Admin → Email) |
+| Extensions | `composer.json` / `composer.lock`, baked into the image. Bundled Flarum ones + `flarum/embed`, language packs (he/fr/es/ru), `ernestdefoe/calendar`, and our theme (`packages/theme`). Hebrew is right-to-left natively since Flarum 2.1 (no RTL extension: `irmmr/flarum-ext-rtl` breaks on 2.1) |
+| Theme | `packages/theme` (`machonshilo/flarum-theme`, a local Composer path package): Horizon colours from the newsletter, Frank Ruhl Libre + IBM Plex Sans (self-hosted, OFL), the shekel mark from `machonshilo-www/brand/logo/icon-small.svg`, header and welcome text in five languages, calendar translations (he/fr/es/ru machine-translated), and `/admin` → log-in for guests |
 | Units | `community.service`, `community-db.service` (from `deploy/quadlet/`), `community-backup.timer` (03:45), `community-schedule.timer` (every minute) |
 | Secrets | `~/.config/community/` (chmod 700): `db.env`, `flarum/config.php`, `admin-login.txt`. Never in the repo |
 | Data | MariaDB volume `community-dbdata`; `~/.local/share/community/{storage,assets}` (assets = compiled JS/CSS + uploads) |
@@ -38,14 +40,18 @@ deploy/backup.sh
 - `deploy/cloudflare-routes.sh`: adds the hostname to the shared "workhorse" tunnel, its DNS record, and the Access app
   on `/admin`. Token and ids in `~/.config/workhorse-tunnel/`; the connector unit lives in `machonshilo-listmonk`.
 
+## Theme
+
+Edit `packages/theme/` (no build step: `js/forum.js` is plain JS, `less/*.less` are compiled by Flarum), then
+`deploy/setup.sh`. Colours and fonts live in `less/horizon.less`; text in `locale/{en,he,fr,es,ru}.yml`.
+If the logo changes in `machonshilo-www/brand/logo/`, update `assets/brand/mark.svg` and the `MARK` string in `js/forum.js`.
+
 ## Still to do
 
-- **Mail** (Admin → Email): Flarum needs SMTP for sign-up confirmation and notifications. Use SES from
-  `@machonshilo.org`, like listmonk.
 - **Admin email**: the admin account was created as `admin@machonshilo.org`; change it in the profile settings.
 - **Comments on site posts**: `flarum/embed` is enabled. Each post gets a discussion (created by the site build through
   the REST API with an API key), shown under the post via the embed script. Same-site with machonshilo.org, so logged-in
   users stay logged in inside the iframe.
-- **Events**: `ernestdefoe/calendar` is enabled; configure categories and permissions in its admin page.
-- **Hebrew/RTL**: check `irmmr/flarum-ext-rtl` with the Hebrew pack before launch.
+- **Events**: `ernestdefoe/calendar` is enabled (Hebrew dates shown beside Gregorian; pulse/memories/birthday widgets off);
+  choose who may create events in Admin → Permissions.
 - `flarum/realtime` (live updates) is installed but off: it needs its own websocket process.

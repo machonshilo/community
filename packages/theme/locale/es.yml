@@ -1,0 +1,114 @@
+# Machine-translated (status: machine) until a volunteer reviews it.
+machonshilo-theme:
+  forum:
+    brand:
+      name: Machon Shilo
+      section: Comunidad
+    hero:
+      title: La Torá para quienes se atreven a pensar
+      subtitle: Pregunta sobre una clase, profundiza en una cuestión y mira lo que viene.
+
+ernestdefoe-calendar:
+  forum:
+    nav: Calendario
+    page_title: Calendario
+    upcoming: Próximos eventos
+    no_events: No hay eventos próximos.
+    no_events_day: Nada este día.
+    view_month: Mes
+    view_week: Semana
+    view_day: Día
+    view_list: Lista
+    today: Hoy
+    add_event: Añadir evento
+    edit_event: Editar evento
+    delete_event: Eliminar evento
+    delete_confirm: ¿Eliminar este evento? No se puede deshacer.
+    all_day: Todo el día
+    starts: Empieza
+    ends: Termina
+    location: Lugar
+    link: Enlace
+    organizer: Organizado por
+    view_event: Ver evento
+    view_discussion: Abrir la conversación
+    start_discussion: Iniciar una conversación
+    export: Exportar
+    add_to_google: Añadir a Google Calendar
+    download_ics: Descargar .ics
+    subscribe: Suscribirse (feed iCal)
+    rsvp_going: Voy
+    rsvp_interested: Me interesa
+    attendees_going: Quién va
+    attendees_interested: También interesados
+    rsvp_going_count: "{count} van"
+    rsvp_interested_count: "{count} interesados"
+    week_number: "S{number}"
+    week_number_title: "Semana {number}"
+    field_title: Título
+    field_description: Descripción
+    field_start: Inicio
+    field_end: Fin
+    picker_empty: Elegir una fecha
+    picker_time: Hora
+    picker_previous: Mes anterior
+    picker_next: Mes siguiente
+    picker_clear: Borrar
+    field_all_day: Evento de todo el día
+    field_timezone: Zona horaria
+    field_location: Lugar (opcional)
+    field_url: Enlace (opcional)
+    field_cover: Imagen de portada (opcional)
+    cover_upload: Subir imagen
+    cover_uploading: Subiendo…
+    cover_remove: Quitar portada
+    cover_or_url: …o pega la dirección de una imagen
+    cover_error: La imagen no se subió. Inténtalo de nuevo o pega una dirección.
+    cover_browse: Elegir de mis archivos
+    cover_browse_close: Cerrar mis archivos
+    cover_browse_empty: Todavía no has subido imágenes.
+    cover_browse_error: No se pudieron cargar tus archivos.
+    cover_browse_more: Cargar más
+    field_category: Categoría
+    filter_all: Todos los eventos
+    field_organizer: Organizado por
+    field_organizer_placeholder: El miembro que creó el evento
+    field_organizer_help: Se muestra como «Organizado por» en el evento y su conversación. Déjalo vacío para mostrar al miembro que lo creó.
+    description_formatted: "Con el formato de un mensaje: aquí funcionan los enlaces y el formato del foro."
+    field_repeat: Repetir
+    repeat_none: No se repite
+    repeat_daily: Cada día
+    repeat_weekly: Cada semana
+    repeat_monthly: Cada mes
+    repeat_yearly: Cada año
+    section_when: Cuándo
+    section_details: Detalles
+    cancel: Cancelar
+    save: Guardar evento
+    saved: Evento guardado.
+    save_error: El evento no se guardó. Revisa el formulario e inténtalo de nuevo.
+    widget_title: Próximos eventos
+    happening_now: Ahora mismo
+    coming_up: Próximamente
+    ends_at: "Termina {date}"
+    starts_in: Empieza en
+    cd_days: días
+    cd_hours: h
+    cd_mins: min
+    cd_secs: s
+    cd_here: ¡ya empezó!
+    cd_live: Ahora mismo
+    location_placeholder: Calle, ciudad
+  api:
+    title_required: El título es obligatorio.
+    start_required: Hace falta una fecha y hora de inicio válidas.
+    end_before_start: El final debe ser posterior al inicio.
+  lib:
+    widgets:
+      calendarUpcoming: Próximos eventos
+
+# Core's text names Flarum and its log files; readers need neither.
+core:
+  lib:
+    error:
+      render_failed_message: "Algo salió mal al mostrar esto. Inténtalo de nuevo en un momento; si sigue pasando, avisa al equipo del foro."

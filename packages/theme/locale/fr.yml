@@ -1,0 +1,114 @@
+# Machine-translated (status: machine) until a volunteer reviews it.
+machonshilo-theme:
+  forum:
+    brand:
+      name: Machon Shilo
+      section: Communauté
+    hero:
+      title: La Torah pour ceux qui osent penser
+      subtitle: Posez une question sur un cours, approfondissez un sujet et voyez ce qui arrive bientôt.
+
+ernestdefoe-calendar:
+  forum:
+    nav: Calendrier
+    page_title: Calendrier
+    upcoming: Événements à venir
+    no_events: Aucun événement à venir.
+    no_events_day: Rien ce jour-là.
+    view_month: Mois
+    view_week: Semaine
+    view_day: Jour
+    view_list: Liste
+    today: Aujourd’hui
+    add_event: Ajouter un événement
+    edit_event: Modifier l’événement
+    delete_event: Supprimer l’événement
+    delete_confirm: Supprimer cet événement ? Cette action est définitive.
+    all_day: Toute la journée
+    starts: Début
+    ends: Fin
+    location: Lieu
+    link: Lien
+    organizer: Organisé par
+    view_event: Voir l’événement
+    view_discussion: Ouvrir la discussion
+    start_discussion: Lancer une discussion
+    export: Exporter
+    add_to_google: Ajouter à Google Agenda
+    download_ics: Télécharger le .ics
+    subscribe: S’abonner (flux iCal)
+    rsvp_going: J’y vais
+    rsvp_interested: Intéressé·e
+    attendees_going: Participants
+    attendees_interested: Aussi intéressés
+    rsvp_going_count: "{count} participants"
+    rsvp_interested_count: "{count} intéressés"
+    week_number: "S{number}"
+    week_number_title: "Semaine {number}"
+    field_title: Titre
+    field_description: Description
+    field_start: Début
+    field_end: Fin
+    picker_empty: Choisir une date
+    picker_time: Heure
+    picker_previous: Mois précédent
+    picker_next: Mois suivant
+    picker_clear: Effacer
+    field_all_day: Toute la journée
+    field_timezone: Fuseau horaire
+    field_location: Lieu (facultatif)
+    field_url: Lien (facultatif)
+    field_cover: Image de couverture (facultatif)
+    cover_upload: Importer une image
+    cover_uploading: Import…
+    cover_remove: Retirer la couverture
+    cover_or_url: …ou collez l’adresse d’une image
+    cover_error: L’image n’a pas été importée. Réessayez ou collez une adresse.
+    cover_browse: Choisir parmi mes fichiers
+    cover_browse_close: Fermer mes fichiers
+    cover_browse_empty: Vous n’avez encore importé aucune image.
+    cover_browse_error: Impossible de charger vos fichiers.
+    cover_browse_more: Charger plus
+    field_category: Catégorie
+    filter_all: Tous les événements
+    field_organizer: Organisé par
+    field_organizer_placeholder: Le membre qui a créé l’événement
+    field_organizer_help: Affiché comme « Organisé par » sur l’événement et sa discussion. Laissez vide pour afficher le membre qui l’a créé.
+    description_formatted: "Mis en forme comme un message : les liens et la mise en forme du forum fonctionnent ici."
+    field_repeat: Répétition
+    repeat_none: Ne se répète pas
+    repeat_daily: Chaque jour
+    repeat_weekly: Chaque semaine
+    repeat_monthly: Chaque mois
+    repeat_yearly: Chaque année
+    section_when: Quand
+    section_details: Détails
+    cancel: Annuler
+    save: Enregistrer l’événement
+    saved: Événement enregistré.
+    save_error: L’événement n’a pas été enregistré. Vérifiez le formulaire et réessayez.
+    widget_title: Événements à venir
+    happening_now: En cours
+    coming_up: Bientôt
+    ends_at: "Se termine {date}"
+    starts_in: Commence dans
+    cd_days: jours
+    cd_hours: h
+    cd_mins: min
+    cd_secs: s
+    cd_here: a commencé !
+    cd_live: En cours
+    location_placeholder: Rue, ville
+  api:
+    title_required: Le titre est obligatoire.
+    start_required: Une date et une heure de début valides sont obligatoires.
+    end_before_start: La fin doit être après le début.
+  lib:
+    widgets:
+      calendarUpcoming: Événements à venir
+
+# Core's text names Flarum and its log files; readers need neither.
+core:
+  lib:
+    error:
+      render_failed_message: "Un problème est survenu lors de l’affichage. Réessayez dans un instant ; si cela continue, prévenez l’équipe du forum."

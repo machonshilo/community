@@ -7,3 +7,5 @@ See README.md for the layout. Rules:
 - Keep `/admin` behind Access (`deploy/cloudflare-routes.sh`).
 - Take a backup (`deploy/backup.sh`) before upgrading Flarum, MariaDB or touching the DB.
 - Our work lives on the `machonshilo` branch; don't commit to `2.x` (it mirrors upstream).
+- The theme is `packages/theme`; keep Flarum's name out of anything readers see (forum, emails, headers).
+- Don't re-add `irmmr/flarum-ext-rtl`: it 500s every page on Flarum 2.1, which handles RTL itself.

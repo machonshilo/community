@@ -1,0 +1,114 @@
+# Machine-translated (status: machine) until a volunteer reviews it.
+machonshilo-theme:
+  forum:
+    brand:
+      name: Махон Шило
+      section: Сообщество
+    hero:
+      title: Тора для тех, кто осмеливается думать
+      subtitle: Спросите о занятии, развейте вопрос дальше и узнайте, что будет дальше.
+
+ernestdefoe-calendar:
+  forum:
+    nav: Календарь
+    page_title: Календарь
+    upcoming: Ближайшие события
+    no_events: Ближайших событий нет.
+    no_events_day: В этот день ничего нет.
+    view_month: Месяц
+    view_week: Неделя
+    view_day: День
+    view_list: Список
+    today: Сегодня
+    add_event: Добавить событие
+    edit_event: Изменить событие
+    delete_event: Удалить событие
+    delete_confirm: Удалить это событие? Отменить будет нельзя.
+    all_day: Весь день
+    starts: Начало
+    ends: Конец
+    location: Место
+    link: Ссылка
+    organizer: Организатор
+    view_event: Открыть событие
+    view_discussion: Открыть обсуждение
+    start_discussion: Начать обсуждение
+    export: Экспорт
+    add_to_google: Добавить в Google Календарь
+    download_ics: Скачать .ics
+    subscribe: Подписаться (iCal)
+    rsvp_going: Пойду
+    rsvp_interested: Интересно
+    attendees_going: Кто идёт
+    attendees_interested: Тоже интересуются
+    rsvp_going_count: "Идут: {count}"
+    rsvp_interested_count: "Интересуются: {count}"
+    week_number: "Н{number}"
+    week_number_title: "Неделя {number}"
+    field_title: Название
+    field_description: Описание
+    field_start: Начало
+    field_end: Конец
+    picker_empty: Выберите дату
+    picker_time: Время
+    picker_previous: Предыдущий месяц
+    picker_next: Следующий месяц
+    picker_clear: Очистить
+    field_all_day: Событие на весь день
+    field_timezone: Часовой пояс
+    field_location: Место (необязательно)
+    field_url: Ссылка (необязательно)
+    field_cover: Обложка (необязательно)
+    cover_upload: Загрузить изображение
+    cover_uploading: Загрузка…
+    cover_remove: Убрать обложку
+    cover_or_url: …или вставьте адрес изображения
+    cover_error: Изображение не загрузилось. Попробуйте ещё раз или вставьте адрес.
+    cover_browse: Выбрать из моих файлов
+    cover_browse_close: Закрыть мои файлы
+    cover_browse_empty: Вы ещё не загружали изображения.
+    cover_browse_error: Не удалось загрузить ваши файлы.
+    cover_browse_more: Показать ещё
+    field_category: Категория
+    filter_all: Все события
+    field_organizer: Организатор
+    field_organizer_placeholder: Участник, создавший событие
+    field_organizer_help: Показывается как «Организатор» в событии и его обсуждении. Оставьте пустым, чтобы показать создателя события.
+    description_formatted: "Оформляется как сообщение: ссылки и форматирование форума здесь работают."
+    field_repeat: Повтор
+    repeat_none: Не повторяется
+    repeat_daily: Каждый день
+    repeat_weekly: Каждую неделю
+    repeat_monthly: Каждый месяц
+    repeat_yearly: Каждый год
+    section_when: Когда
+    section_details: Подробности
+    cancel: Отмена
+    save: Сохранить событие
+    saved: Событие сохранено.
+    save_error: Событие не сохранено. Проверьте форму и попробуйте ещё раз.
+    widget_title: Ближайшие события
+    happening_now: Идёт сейчас
+    coming_up: Скоро
+    ends_at: "Заканчивается {date}"
+    starts_in: Начнётся через
+    cd_days: дн.
+    cd_hours: ч
+    cd_mins: мин
+    cd_secs: с
+    cd_here: началось!
+    cd_live: Идёт сейчас
+    location_placeholder: Улица, город
+  api:
+    title_required: Нужно указать название.
+    start_required: Нужны корректные дата и время начала.
+    end_before_start: Конец должен быть позже начала.
+  lib:
+    widgets:
+      calendarUpcoming: Ближайшие события
+
+# Core's text names Flarum and its log files; readers need neither.
+core:
+  lib:
+    error:
+      render_failed_message: "Не удалось показать это содержимое. Попробуйте ещё раз чуть позже; если ошибка повторяется, сообщите команде форума."

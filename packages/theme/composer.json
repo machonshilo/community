@@ -1,0 +1,19 @@
+{
+    "name": "machonshilo/flarum-theme",
+    "description": "Machon Shilo's look for the community forum: Horizon colours, type, header, welcome text, translations.",
+    "type": "flarum-extension",
+    "version": "1.0.0",
+    "license": "MIT",
+    "require": {
+        "flarum/core": "^2.0"
+    },
+    "autoload": {
+        "psr-4": { "MachonShilo\\Theme\\": "src/" }
+    },
+    "extra": {
+        "flarum-extension": {
+            "title": "Machon Shilo theme",
+            "icon": { "name": "fas fa-water", "backgroundColor": "#142B52", "color": "#F3DDB5" }
+        }
+    }
+}
