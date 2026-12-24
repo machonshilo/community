@@ -3,7 +3,9 @@
 use Flarum\Admin\Middleware\RequireAdministrateAbility;
 use Flarum\Extend;
 use Flarum\Frontend\Document;
+use Illuminate\Mail\Events\MessageSending;
 use MachonShilo\Theme\SendGuestsToLogIn;
+use MachonShilo\Theme\SesConfigurationSet;
 
 $fonts = [
     'frank-ruhl-libre-latin-wght-normal.woff2',
@@ -29,4 +31,8 @@ return [
     // A guest who opens /admin gets the forum's log-in form instead of "You do not have permission".
     (new Extend\Middleware('admin'))
         ->insertBefore(RequireAdministrateAbility::class, SendGuestsToLogIn::class),
+
+    // Untracked SES configuration set for forum mail (see src/SesConfigurationSet.php).
+    (new Extend\Event())
+        ->listen(MessageSending::class, SesConfigurationSet::class),
 ];
